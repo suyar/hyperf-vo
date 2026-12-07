@@ -26,7 +26,7 @@ class PropertyPlan
      * @param string $name PHP property name
      * @param string $sourceKey Source data key read by from()
      * @param string $outputKey Output array key written by to()
-     * @param PropertyKind $kind Mapping kind that selects the runtime branch
+     * @param int $kind Mapping kind constant that selects the runtime branch
      * @param int $flags Combination of FLAG_* bits (nullable / hasDefault)
      * @param list<ScalarType> $unionTypes Native scalars allowed by ScalarUnion
      * @param null|ScalarType $fallbackType Fallback cast target for ScalarUnion
@@ -36,7 +36,7 @@ class PropertyPlan
         public string $name,
         public string $sourceKey,
         public string $outputKey,
-        public PropertyKind $kind,
+        public int $kind,
         public int $flags,
         public array $unionTypes,
         public ?ScalarType $fallbackType,

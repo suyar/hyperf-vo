@@ -38,7 +38,7 @@ composer benchmark  # outputs Markdown benchmark tables
 
 - Collection time: `Vo::collectClass()` → `ClassPlanCompiler` → `PropertyPlanCompiler` / `PropertyTypeResolver` → `VoMapperCollector`.
 - Runtime: `VoMapper` only consumes `ClassPlan` / `PropertyPlan`. Do not introduce reflection, naming conversion or type parsing into the hot path.
-- Single scalars are dispatched by `PropertyKind` and cast natively; avoid enum method calls or per-value type inspection.
+- Single scalars are dispatched by integer `PropertyKind` constants and cast natively; avoid enum comparisons, method calls or per-value type inspection.
 - `PropertyPlan::$nestedPlan` is a lazy runtime cache for nested class plans.
 - Batch APIs (`fromMany()` / `toMany()`) resolve plans once per batch; keep this behavior.
 - Plan objects must stay serializable (no closures, resources or runtime-only state) for `scan_cacheable` compatibility.

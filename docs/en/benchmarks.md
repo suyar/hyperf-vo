@@ -70,64 +70,64 @@ benchmarks/
 | Metric | Value |
 | --- | --- |
 | Plan classes / total properties | 15 / 70 |
-| Serialized plan container size | 21,682 B |
+| Serialized plan container size | 21,193 B |
 | Resident plan memory | 20,584 B |
 
 | Scenario | Iterations | Median time (µs/op) | Throughput (ops/s) |
 | --- | --- | --- | --- |
-| Compile FlatVo (10 properties) | 20,000 | 7.587 | 131,796 |
-| Compile CamelVo (5 properties, camelToSnake) | 20,000 | 6.758 | 147,967 |
-| Compile NestedVo (4 properties, with nesting) | 20,000 | 3.425 | 291,958 |
-| Compile ListVo (VoList) | 20,000 | 2.288 | 437,107 |
-| Compile WideVo (22 properties) | 20,000 | 19.745 | 50,646 |
-| Compile deep chain (4-level VO) | 10,000 | 12.100 | 82,641 |
-| Plan container serialize | 5,000 | 12.290 | 81,366 |
-| Plan container deserialize | 5,000 | 46.596 | 21,460 |
+| Compile FlatVo (10 properties) | 20,000 | 7.510 | 133,150 |
+| Compile CamelVo (5 properties, camelToSnake) | 20,000 | 6.877 | 145,421 |
+| Compile NestedVo (4 properties, with nesting) | 20,000 | 3.405 | 293,717 |
+| Compile ListVo (VoList) | 20,000 | 2.369 | 422,159 |
+| Compile WideVo (22 properties) | 20,000 | 20.125 | 49,689 |
+| Compile deep chain (4-level VO) | 10,000 | 12.354 | 80,947 |
+| Plan container serialize | 5,000 | 11.618 | 86,076 |
+| Plan container deserialize | 5,000 | 49.326 | 20,273 |
 
 ### 5.2 Runtime from
 
 | Scenario | Iterations | Median time (µs/op) | Throughput (ops/s) |
 | --- | --- | --- | --- |
-| from(array) FlatVo (10 properties) | 100,000 | 1.022 | 978,926 |
-| from(array) FlatVo (scalar-string input coercion) | 100,000 | 1.103 | 906,873 |
-| from(JSON) FlatVo (including json_decode) | 50,000 | 2.016 | 495,982 |
-| from(array) all fields missing (defaults) | 100,000 | 0.551 | 1,816,315 |
-| from(array) explicit null (nullable / non-nullable) | 100,000 | 0.625 | 1,600,236 |
-| from(array) union type preserving native types | 100,000 | 0.651 | 1,535,960 |
-| from(array) union type fallback cast | 100,000 | 0.613 | 1,630,523 |
-| from(array) camelToSnake naming | 100,000 | 0.579 | 1,727,150 |
-| from(array) snakeToCamel naming | 100,000 | 0.420 | 2,378,242 |
-| from(array) VoName + VoIgnore | 100,000 | 0.375 | 2,666,668 |
-| from(array) NestedVo (1 nested + 1 nullable nested) | 50,000 | 1.182 | 845,814 |
-| from(array) ListVo (100 elements) | 5,000 | 32.353 | 30,909 |
-| from(array) inherited VO (parent + child properties merged) | 50,000 | 0.479 | 2,086,449 |
-| from(array) WideVo (22 properties) | 50,000 | 3.252 | 307,516 |
-| from(array) deep nesting (4 levels + nested lists) | 20,000 | 5.161 | 193,759 |
-| fromMany() 100 rows (batch entry) | 1,000 | 97.078 | 10,300 |
-| Loop from() × 100 (batch comparison) | 1,000 | 100.601 | 9,940 |
-| from(array) FlatVo (handwritten baseline) | 100,000 | 0.190 | 5,255,911 |
-| from(array) FlatVo (naive per-call reflection baseline) | 20,000 | 1.730 | 578,085 |
+| from(array) FlatVo (10 properties) | 100,000 | 0.834 | 1,198,609 |
+| from(array) FlatVo (scalar-string input coercion) | 100,000 | 0.884 | 1,131,251 |
+| from(JSON) FlatVo (including json_decode) | 50,000 | 1.953 | 511,907 |
+| from(array) all fields missing (defaults) | 100,000 | 0.588 | 1,699,379 |
+| from(array) explicit null (nullable / non-nullable) | 100,000 | 0.627 | 1,593,801 |
+| from(array) union type preserving native types | 100,000 | 0.572 | 1,748,532 |
+| from(array) union type fallback cast | 100,000 | 0.571 | 1,751,348 |
+| from(array) camelToSnake naming | 100,000 | 0.534 | 1,873,237 |
+| from(array) snakeToCamel naming | 100,000 | 0.392 | 2,549,390 |
+| from(array) VoName + VoIgnore | 100,000 | 0.329 | 3,035,773 |
+| from(array) NestedVo (1 nested + 1 nullable nested) | 50,000 | 0.994 | 1,006,133 |
+| from(array) ListVo (100 elements) | 5,000 | 29.453 | 33,952 |
+| from(array) inherited VO (parent + child properties merged) | 50,000 | 0.396 | 2,526,094 |
+| from(array) WideVo (22 properties) | 50,000 | 2.631 | 380,070 |
+| from(array) deep nesting (4 levels + nested lists) | 20,000 | 3.736 | 267,646 |
+| fromMany() 100 rows (batch entry) | 1,000 | 74.504 | 13,422 |
+| Loop from() × 100 (batch comparison) | 1,000 | 80.490 | 12,423 |
+| from(array) FlatVo (handwritten baseline) | 100,000 | 0.195 | 5,133,805 |
+| from(array) FlatVo (naive per-call reflection baseline) | 20,000 | 1.717 | 582,524 |
 
 ### 5.3 Runtime to
 
 | Scenario | Iterations | Median time (µs/op) | Throughput (ops/s) |
 | --- | --- | --- | --- |
-| to() FlatVo (10 properties) | 100,000 | 0.745 | 1,341,952 |
-| to() PartialVo (skips uninitialized properties) | 100,000 | 0.231 | 4,336,617 |
-| to() UnionVo (union types) | 100,000 | 0.312 | 3,205,599 |
-| to() camelToSnake naming | 100,000 | 0.418 | 2,390,986 |
-| to() VoName + VoIgnore | 100,000 | 0.269 | 3,710,812 |
-| to() NestedVo | 50,000 | 0.880 | 1,136,858 |
-| to() ListVo (100 elements) | 5,000 | 23.672 | 42,243 |
-| to() inherited VO | 50,000 | 0.317 | 3,149,671 |
-| to() WideVo (22 properties) | 50,000 | 2.266 | 441,294 |
-| to() deep nesting (4 levels + nested lists) | 20,000 | 3.595 | 278,149 |
-| toMany() 100 rows (batch entry) | 1,000 | 70.604 | 14,163 |
-| Loop to() × 100 (batch comparison) | 1,000 | 73.338 | 13,635 |
-| toJson() FlatVo (including json_encode) | 50,000 | 1.209 | 827,444 |
-| to() FlatVo (handwritten baseline) | 100,000 | 0.100 | 9,965,867 |
+| to() FlatVo (10 properties) | 100,000 | 0.682 | 1,465,753 |
+| to() PartialVo (skips uninitialized properties) | 100,000 | 0.236 | 4,239,376 |
+| to() UnionVo (union types) | 100,000 | 0.298 | 3,358,601 |
+| to() camelToSnake naming | 100,000 | 0.401 | 2,493,032 |
+| to() VoName + VoIgnore | 100,000 | 0.264 | 3,782,333 |
+| to() NestedVo | 50,000 | 0.791 | 1,264,501 |
+| to() ListVo (100 elements) | 5,000 | 22.624 | 44,201 |
+| to() inherited VO | 50,000 | 0.296 | 3,377,527 |
+| to() WideVo (22 properties) | 50,000 | 2.020 | 494,996 |
+| to() deep nesting (4 levels + nested lists) | 20,000 | 3.212 | 311,320 |
+| toMany() 100 rows (batch entry) | 1,000 | 67.032 | 14,918 |
+| Loop to() × 100 (batch comparison) | 1,000 | 65.796 | 15,198 |
+| toJson() FlatVo (including json_encode) | 50,000 | 1.154 | 866,542 |
+| to() FlatVo (handwritten baseline) | 100,000 | 0.100 | 9,960,114 |
 
-**Summary**: from(array) takes 5.37× the time of the handwritten baseline; to() takes 7.43×; from(array) is 1.69× faster than the naive per-call reflection implementation.
+**Summary**: from(array) takes 4.28× the time of the handwritten baseline; to() takes 6.80×; from(array) is 2.06× faster than the naive per-call reflection implementation.
 
 ## 6. Supplementary data: CLI with OPcache enabled (JIT off)
 
@@ -137,85 +137,85 @@ Run: `php -d opcache.enable_cli=1 benchmarks/benchmark.php`
 
 | Scenario | Iterations | Median time (µs/op) | Throughput (ops/s) |
 | --- | --- | --- | --- |
-| Compile FlatVo (10 properties) | 20,000 | 7.404 | 135,064 |
-| Compile CamelVo (5 properties, camelToSnake) | 20,000 | 6.915 | 144,621 |
-| Compile NestedVo (4 properties, with nesting) | 20,000 | 3.389 | 295,054 |
-| Compile ListVo (VoList) | 20,000 | 2.272 | 440,073 |
-| Compile WideVo (22 properties) | 20,000 | 19.294 | 51,829 |
-| Compile deep chain (4-level VO) | 10,000 | 11.992 | 83,392 |
-| Plan container serialize | 5,000 | 13.019 | 76,808 |
-| Plan container deserialize | 5,000 | 47.381 | 21,105 |
+| Compile FlatVo (10 properties) | 20,000 | 7.322 | 136,582 |
+| Compile CamelVo (5 properties, camelToSnake) | 20,000 | 6.985 | 143,159 |
+| Compile NestedVo (4 properties, with nesting) | 20,000 | 3.387 | 295,259 |
+| Compile ListVo (VoList) | 20,000 | 2.284 | 437,902 |
+| Compile WideVo (22 properties) | 20,000 | 19.064 | 52,455 |
+| Compile deep chain (4-level VO) | 10,000 | 12.001 | 83,328 |
+| Plan container serialize | 5,000 | 12.266 | 81,523 |
+| Plan container deserialize | 5,000 | 46.668 | 21,427 |
 
-(Metrics are the same as the primary data: 15 classes / 70 properties, 21,682 B, 20,584 B)
+(Metrics are the same as the primary data: 15 classes / 70 properties, 21,193 B, 20,584 B)
 
 ### 6.2 Runtime from
 
 | Scenario | Iterations | Median time (µs/op) | Throughput (ops/s) |
 | --- | --- | --- | --- |
-| from(array) FlatVo (10 properties) | 100,000 | 0.953 | 1,049,752 |
-| from(array) FlatVo (scalar-string input coercion) | 100,000 | 0.990 | 1,009,944 |
-| from(JSON) FlatVo (including json_decode) | 50,000 | 1.979 | 505,323 |
-| from(array) all fields missing (defaults) | 100,000 | 0.548 | 1,824,262 |
-| from(array) explicit null (nullable / non-nullable) | 100,000 | 0.578 | 1,729,381 |
-| from(array) union type preserving native types | 100,000 | 0.631 | 1,584,024 |
-| from(array) union type fallback cast | 100,000 | 0.612 | 1,633,384 |
-| from(array) camelToSnake naming | 100,000 | 0.551 | 1,816,296 |
-| from(array) snakeToCamel naming | 100,000 | 0.401 | 2,495,210 |
-| from(array) VoName + VoIgnore | 100,000 | 0.341 | 2,930,072 |
-| from(array) NestedVo (1 nested + 1 nullable nested) | 50,000 | 1.079 | 926,410 |
-| from(array) ListVo (100 elements) | 5,000 | 30.514 | 32,771 |
-| from(array) inherited VO (parent + child properties merged) | 50,000 | 0.407 | 2,454,253 |
-| from(array) WideVo (22 properties) | 50,000 | 2.989 | 334,536 |
-| from(array) deep nesting (4 levels + nested lists) | 20,000 | 4.480 | 223,197 |
-| fromMany() 100 rows (batch entry) | 1,000 | 85.690 | 11,669 |
-| Loop from() × 100 (batch comparison) | 1,000 | 94.085 | 10,628 |
-| from(array) FlatVo (handwritten baseline) | 100,000 | 0.150 | 6,660,653 |
-| from(array) FlatVo (naive per-call reflection baseline) | 20,000 | 1.527 | 654,952 |
+| from(array) FlatVo (10 properties) | 100,000 | 0.837 | 1,194,568 |
+| from(array) FlatVo (scalar-string input coercion) | 100,000 | 0.875 | 1,142,851 |
+| from(JSON) FlatVo (including json_decode) | 50,000 | 1.856 | 538,668 |
+| from(array) all fields missing (defaults) | 100,000 | 0.539 | 1,856,216 |
+| from(array) explicit null (nullable / non-nullable) | 100,000 | 0.563 | 1,777,282 |
+| from(array) union type preserving native types | 100,000 | 0.559 | 1,789,894 |
+| from(array) union type fallback cast | 100,000 | 0.547 | 1,827,318 |
+| from(array) camelToSnake naming | 100,000 | 0.518 | 1,928,974 |
+| from(array) snakeToCamel naming | 100,000 | 0.417 | 2,397,603 |
+| from(array) VoName + VoIgnore | 100,000 | 0.338 | 2,962,686 |
+| from(array) NestedVo (1 nested + 1 nullable nested) | 50,000 | 1.052 | 950,217 |
+| from(array) ListVo (100 elements) | 5,000 | 29.154 | 34,300 |
+| from(array) inherited VO (parent + child properties merged) | 50,000 | 0.403 | 2,482,021 |
+| from(array) WideVo (22 properties) | 50,000 | 2.610 | 383,089 |
+| from(array) deep nesting (4 levels + nested lists) | 20,000 | 3.983 | 251,045 |
+| fromMany() 100 rows (batch entry) | 1,000 | 75.115 | 13,312 |
+| Loop from() × 100 (batch comparison) | 1,000 | 81.861 | 12,215 |
+| from(array) FlatVo (handwritten baseline) | 100,000 | 0.149 | 6,701,751 |
+| from(array) FlatVo (naive per-call reflection baseline) | 20,000 | 1.486 | 673,012 |
 
 ### 6.3 Runtime to
 
 | Scenario | Iterations | Median time (µs/op) | Throughput (ops/s) |
 | --- | --- | --- | --- |
-| to() FlatVo (10 properties) | 100,000 | 0.720 | 1,388,101 |
-| to() PartialVo (skips uninitialized properties) | 100,000 | 0.231 | 4,326,167 |
-| to() UnionVo (union types) | 100,000 | 0.296 | 3,375,181 |
-| to() camelToSnake naming | 100,000 | 0.432 | 2,316,873 |
-| to() VoName + VoIgnore | 100,000 | 0.267 | 3,752,259 |
-| to() NestedVo | 50,000 | 0.834 | 1,198,655 |
-| to() ListVo (100 elements) | 5,000 | 22.516 | 44,412 |
-| to() inherited VO | 50,000 | 0.302 | 3,305,896 |
-| to() WideVo (22 properties) | 50,000 | 2.235 | 447,383 |
-| to() deep nesting (4 levels + nested lists) | 20,000 | 3.317 | 301,450 |
-| toMany() 100 rows (batch entry) | 1,000 | 63.613 | 15,719 |
-| Loop to() × 100 (batch comparison) | 1,000 | 69.431 | 14,402 |
-| toJson() FlatVo (including json_encode) | 50,000 | 1.184 | 844,360 |
-| to() FlatVo (handwritten baseline) | 100,000 | 0.091 | 10,947,849 |
+| to() FlatVo (10 properties) | 100,000 | 0.647 | 1,544,406 |
+| to() PartialVo (skips uninitialized properties) | 100,000 | 0.217 | 4,600,062 |
+| to() UnionVo (union types) | 100,000 | 0.286 | 3,502,489 |
+| to() camelToSnake naming | 100,000 | 0.389 | 2,568,638 |
+| to() VoName + VoIgnore | 100,000 | 0.249 | 4,016,515 |
+| to() NestedVo | 50,000 | 0.754 | 1,326,816 |
+| to() ListVo (100 elements) | 5,000 | 21.761 | 45,954 |
+| to() inherited VO | 50,000 | 0.281 | 3,553,620 |
+| to() WideVo (22 properties) | 50,000 | 2.013 | 496,751 |
+| to() deep nesting (4 levels + nested lists) | 20,000 | 3.057 | 327,162 |
+| toMany() 100 rows (batch entry) | 1,000 | 57.019 | 17,538 |
+| Loop to() × 100 (batch comparison) | 1,000 | 64.144 | 15,589 |
+| toJson() FlatVo (including json_encode) | 50,000 | 1.137 | 879,799 |
+| to() FlatVo (handwritten baseline) | 100,000 | 0.095 | 10,527,023 |
 
-**Summary**: from(array) takes 6.34× the time of the handwritten baseline; to() takes 7.89×; from(array) is 1.60× faster than the naive per-call reflection implementation.
+**Summary**: from(array) takes 5.61× the time of the handwritten baseline; to() takes 6.82×; from(array) is 1.77× faster than the naive per-call reflection implementation.
 
 ## 7. Data Interpretation
 
-1. **Runtime overhead is in the microsecond range**: `from(array)` is about 0.95-1.02 µs/call (0.98-1.05 million calls/s per process), `to()` about 0.72-0.75 µs/call (1.34-1.39 million/s).
-2. **Comparison with the handwritten baseline**: `from` takes about 5.4-6.3× the handwritten time, `to` about 7.4-7.9×; the absolute difference is about 0.6-0.8 µs. It is about 1.60-1.69× faster than the naive "reflect on every call" implementation, while additionally providing naming conversion, union types, nesting and list semantics.
-3. **Direct native casts for single scalars**: the single-scalar path no longer goes through enum method calls; naming conversion (0.40-0.58 µs), VoName+VoIgnore (0.34-0.38 µs), inheritance (0.41-0.48 µs) and similar paths are all sub-microsecond.
-4. **Trade-off of the merged existence lookup**: `??` combines "null check + value retrieval" so the regular field path performs only one hash lookup, clearly benefiting full-field scenarios; extreme payloads dense with missing/null values are slightly slower (0.55-0.63 µs), but real API payloads mostly contain present fields, so the overall benefit is positive.
-5. **Wide tables are approximately linear**: WideVo (22 properties, including nesting and lists) `from` 2.99-3.25 µs (about 0.14-0.15 µs/property), `to` 2.24-2.27 µs (about 0.10 µs/property).
-6. **Multi-level nesting is approximately linear**: the 4-level nesting chain (10 objects, 33 properties, including nested lists) `from` 4.5-5.2 µs (about 0.14-0.16 µs/property), `to` 3.3-3.6 µs. The cost of deeper nesting comes mainly from the number of objects rather than the number of levels.
-7. **JSON path**: about 2.0 µs/call, 1.9-2.1× the array path, dominated by `json_decode`. Pass arrays whenever possible.
-8. **Lists are linear per element**: a 100-element list `from` about 30.5-32.4 µs (about 0.31-0.32 µs/element), `to` about 22.5-23.7 µs (about 0.23 µs/element).
-9. **Batch entry points are faster**: `fromMany()` for 100 rows 97.1 µs (OPcache 85.7 µs), about 3.5-8.9% faster than looping `from()`; `toMany()` for 100 rows 70.6 µs (OPcache 63.6 µs), about 3.7-8.4% faster than looping `to()`. The batch APIs perform a single plan lookup per batch.
-10. **One-time collection cost**: compilation 2.3-19.7 µs/class; the plan container with 15 classes / 70 properties serializes to 21,682 B (about 310 B/property), deserializes in about 47 µs (once per worker), and uses about 20.6 KB resident memory (about 1.37 KB/class). After trimming plan fields, cache size and deserialization time decreased by about 10-13% compared with the previous version.
+1. **Runtime overhead is in the microsecond range**: `from(array)` is about 0.83-0.84 µs/call (about 1.19-1.20 million calls/s per process), `to()` about 0.65-0.68 µs/call (about 1.47-1.55 million/s).
+2. **Comparison with the handwritten baseline**: `from` takes about 4.3-5.6× the handwritten time, `to` about 6.8×; the absolute difference is about 0.55-0.69 µs. It is about 1.77-2.06× faster than the naive "reflect on every call" implementation, while additionally providing naming conversion, union types, nesting and list semantics.
+3. **Integer kind dispatch and native casts**: `PropertyKind` now uses integer constants, so the runtime switch uses PHP's integer jump table instead of comparing enum instances per case. Naming conversion (0.39-0.53 µs), VoName+VoIgnore (0.33-0.34 µs), inheritance (0.40 µs) and similar paths are all sub-microsecond.
+4. **Trade-off of the merged existence lookup**: `??` combines "null check + value retrieval" so the regular field path performs only one hash lookup, clearly benefiting full-field scenarios; extreme payloads dense with missing/null values are slightly slower (0.54-0.63 µs), but real API payloads mostly contain present fields, so the overall benefit is positive.
+5. **Wide tables are approximately linear**: WideVo (22 properties, including nesting and lists) `from` 2.61-2.63 µs (about 0.12 µs/property), `to` 2.01-2.02 µs (about 0.09 µs/property).
+6. **Multi-level nesting is approximately linear**: the 4-level nesting chain (10 objects, 33 properties, including nested lists) `from` 3.74-3.98 µs (about 0.11-0.12 µs/property), `to` 3.06-3.21 µs. The cost of deeper nesting comes mainly from the number of objects rather than the number of levels.
+7. **JSON path**: about 1.86-1.95 µs/call, 2.2-2.3× the array path, dominated by `json_decode`. Pass arrays whenever possible.
+8. **Lists are linear per element**: a 100-element list `from` about 29.2-29.5 µs (about 0.29 µs/element), `to` about 21.8-22.6 µs (about 0.22 µs/element).
+9. **Batch entry points reduce plan lookups**: `fromMany()` for 100 rows 74.5 µs (OPcache 75.1 µs), about 7-8% faster than looping `from()` (80.5/81.9 µs); `toMany()` for 100 rows 67.0 µs (OPcache 57.0 µs), roughly flat to about 11% faster than looping `to()` (65.8/64.1 µs). The batch APIs perform a single plan lookup per batch; the visible gain depends on how much of the total time is plan lookup.
+10. **One-time collection cost**: compilation 2.3-20.1 µs/class; the plan container with 15 classes / 70 properties serializes to 21,193 B (about 303 B/property), deserializes in about 47-49 µs (once per worker), and uses about 20.6 KB resident memory (about 1.37 KB/class). Integer kind values reduce the serialized plan by about 489 B (about 2.3%) versus the enum representation; resident memory is unchanged.
 11. **Stability**: repeated runs deviate by about ±5-8% (median statistics, WSL2 environment).
 
 ## 8. Capacity Planning Reference
 
-Extrapolating linearly from measured averages (about 1.45 KB serialized per class, about 1.37 KB resident memory per class, about 310 B/property, deserialization about 2.2 µs/KB):
+Extrapolating linearly from measured averages (about 1.41 KB serialized per class, about 1.37 KB resident memory per class, about 303 B/property, deserialization about 2.2-2.3 µs/KB):
 
 | VO scale (approx.) | Scan cache | Plan memory per worker | Worker startup deserialization (est.) |
 | --- | --- | --- | --- |
-| 15 classes / 70 properties (measured) | 21.7 KB | 20 KB | 47 µs |
-| 100 classes / 470 properties | ~145 KB | ~137 KB | ~0.32 ms |
-| 1000 classes / 4700 properties | ~1.45 MB | ~1.37 MB | ~3.2 ms |
+| 15 classes / 70 properties (measured) | 21.2 KB | 20 KB | 49 µs |
+| 100 classes / 470 properties | ~141 KB | ~137 KB | ~0.31 ms |
+| 1000 classes / 4700 properties | ~1.41 MB | ~1.37 MB | ~3.1 ms |
 
 At normal business scale (hundreds of VO classes), both cache and memory are in the hundreds of KB, and the impact on worker startup is sub-millisecond.
 
@@ -226,6 +226,7 @@ At normal business scale (hundreds of VO classes), both cache and memory are in 
   1. Pass arrays directly instead of JSON strings
   2. Use `fromMany()` / `toMany()` for batch scenarios, reuse `to()` results, and avoid repeated exports inside loops
   3. Enable `scan_cacheable` in production
+- The runtime now dispatches with integer kind constants; keep hot paths free of enum/object comparisons and reflection
 - If an extreme hot path requires millions of mappings per second, switch that structure to handwritten mapping; closure / code-generation approaches can further reduce runtime overhead, but you take on generator complexity and scan-cache compatibility costs
 
 ## 10. Reproduction

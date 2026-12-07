@@ -21,7 +21,7 @@ enum ScalarType: string
     /**
      * Map to the PropertyKind of a single-scalar property so runtime can cast natively.
      */
-    public function kind(): PropertyKind
+    public function kind(): int
     {
         return match ($this) {
             self::Int => PropertyKind::ScalarInt,

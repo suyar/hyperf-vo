@@ -212,7 +212,7 @@ public array $items = [];
 
 | PHP 类型声明 | 映射类型 | `from` 行为 | `to` 行为 |
 | --- | --- | --- | --- |
-| `int` / `float` / `string` / `bool`（含 `?T`） | Scalar | 按目标类型强转 | 原样输出 |
+| `int` / `float` / `string` / `bool`（含 `?T`） | Scalar | 非 null 值按目标类型强转；nullable 属性收到显式 null 时保持 null | 原样输出 |
 | 标量联合：`int\|string`、`int\|float\|null` 等 | ScalarUnion | 值的原生标量在集合内 → 保留；否则按 int → float → string → bool 优先级强转 | 原样输出 |
 | `array`（含 `?array`） | ArrayType | 仅数组赋值，非数组忽略 | 原样输出 |
 | `mixed` / 无类型 | Mixed | 原样赋值 | 原样输出 |
@@ -289,6 +289,21 @@ $dto->base instanceof BaseDto; // true
 | `'0'` | 0 | 0.0 | `'0'` | false |
 | `0` | 0 | 0.0 | `'0'` | false |
 | `true` | 1 | 1.0 | `'1'` | true |
+
+`null` 不参与标量强转：nullable 属性（如 `?int`）收到显式 `null` 时直接赋 `null`，不会转换为 `0`。
+
+```php
+#[Vo]
+class CountVo extends AbstractVo
+{
+    public ?int $count = null;
+}
+
+CountVo::from(['count' => null])->count; // null
+CountVo::from([])->count;                // null（保留默认值）
+```
+
+若默认值为 `0`（`public ?int $count = 0;`），键缺失时保留 `0`，但显式 `null` 仍赋 `null`。
 
 标量属性收到数组或对象值时会跳过赋值（保持默认值 / 未初始化），不会抛错。需要严格校验时请在映射前使用 Hyperf Validation，见 [best-practices.md](best-practices.md#6-与校验配合)。
 

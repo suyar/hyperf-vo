@@ -212,7 +212,7 @@ public array $items = [];
 
 | PHP type declaration | Mapping kind | `from` behavior | `to` behavior |
 | --- | --- | --- | --- |
-| `int` / `float` / `string` / `bool` (including `?T`) | Scalar | Cast to the target type | Output unchanged |
+| `int` / `float` / `string` / `bool` (including `?T`) | Scalar | Cast non-null values to the target type; explicit null on a nullable property stays null | Output unchanged |
 | Scalar unions: `int\|string`, `int\|float\|null`, etc. | ScalarUnion | If the value's native scalar is in the set → preserved; otherwise cast by priority int → float → string → bool | Output unchanged |
 | `array` (including `?array`) | ArrayType | Only arrays are assigned; non-arrays are ignored | Output unchanged |
 | `mixed` / untyped | Mixed | Assigned as-is | Output unchanged |
@@ -289,6 +289,21 @@ PHP implicit conversion is used, with no validation:
 | `'0'` | 0 | 0.0 | `'0'` | false |
 | `0` | 0 | 0.0 | `'0'` | false |
 | `true` | 1 | 1.0 | `'1'` | true |
+
+`null` is not passed through scalar casting: an explicit `null` for a nullable property such as `?int` is assigned as `null` and is never converted to `0`.
+
+```php
+#[Vo]
+class CountVo extends AbstractVo
+{
+    public ?int $count = null;
+}
+
+CountVo::from(['count' => null])->count; // null
+CountVo::from([])->count;                // null (default kept)
+```
+
+If the default is `0` (`public ?int $count = 0;`), a missing key keeps `0`, while an explicit `null` still assigns `null`.
 
 Scalar properties receiving an array or object value skip the assignment (keeping the default / uninitialized) and do not throw. For strict validation, use Hyperf Validation before mapping; see [best-practices.md](best-practices.md#6-integration-with-validation).
 

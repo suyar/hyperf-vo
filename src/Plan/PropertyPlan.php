@@ -28,8 +28,8 @@ class PropertyPlan
      * @param string $outputKey Output array key written by to()
      * @param int $kind Mapping kind constant that selects the runtime branch
      * @param int $flags Combination of FLAG_* bits (nullable / hasDefault)
-     * @param list<ScalarType> $unionTypes Native scalars allowed by ScalarUnion
-     * @param null|ScalarType $fallbackType Fallback cast target for ScalarUnion
+     * @param list<int> $unionTypes Native scalar type constants allowed by ScalarUnion
+     * @param null|int $fallbackType Fallback cast target for ScalarUnion
      * @param null|class-string $nestedClass Element class for NestedVo / VoList
      */
     public function __construct(
@@ -39,7 +39,7 @@ class PropertyPlan
         public int $kind,
         public int $flags,
         public array $unionTypes,
-        public ?ScalarType $fallbackType,
+        public ?int $fallbackType,
         public ?string $nestedClass,
     ) {
     }

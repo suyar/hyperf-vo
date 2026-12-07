@@ -81,7 +81,7 @@ class PropertyTypeResolver
         $scalarType = ScalarType::tryFrom($typeName);
         if ($scalarType !== null) {
             // Split a single scalar by target type into ScalarInt / ScalarFloat / ScalarString / ScalarBool.
-            return new ResolvedPropertyType($scalarType->kind(), $nullable, [$scalarType], null);
+            return new ResolvedPropertyType(ScalarType::kind($scalarType), $nullable, [$scalarType], null);
         }
 
         // Other builtin types (iterable / object / callable / true / false, etc.) are not supported.
@@ -125,7 +125,7 @@ class PropertyTypeResolver
 
         // A single scalar + null degrades to the concrete scalar type and is cast natively at runtime.
         if (count($scalarTypes) === 1) {
-            return new ResolvedPropertyType($scalarTypes[0]->kind(), $nullable, $scalarTypes, null);
+            return new ResolvedPropertyType(ScalarType::kind($scalarTypes[0]), $nullable, $scalarTypes, null);
         }
 
         return new ResolvedPropertyType(PropertyKind::ScalarUnion, $nullable, $scalarTypes, null);

@@ -28,7 +28,7 @@ class PropertyPlanCompiler
 
     public function __construct(
         private PropertyTypeResolver $typeResolver,
-        private NamingStrategy $namingStrategy,
+        private int $namingStrategy,
     ) {
     }
 
@@ -69,7 +69,7 @@ class PropertyPlanCompiler
         // #[VoName] takes precedence over the naming strategy.
         $key = $voName !== null && $voName !== ''
             ? $voName
-            : $this->namingStrategy->apply($property->name);
+            : NamingStrategy::apply($this->namingStrategy, $property->name);
 
         return new PropertyPlan(
             name: $property->name,
@@ -85,9 +85,9 @@ class PropertyPlanCompiler
     }
 
     /**
-     * @param list<ScalarType> $scalarTypes
+     * @param list<int> $scalarTypes
      */
-    private function fallbackType(array $scalarTypes): ?ScalarType
+    private function fallbackType(array $scalarTypes): ?int
     {
         foreach (self::FALLBACK_PRIORITY as $type) {
             if (in_array($type, $scalarTypes, true)) {

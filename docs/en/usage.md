@@ -6,7 +6,7 @@
 
 | Dependency | Version | Notes |
 | --- | --- | --- |
-| PHP | >= 8.2 | Uses enum and `array_is_list()` |
+| PHP | >= 8.2 | Hyperf 3.2 baseline; uses `array_is_list()` |
 | hyperf/di | ~3.2 | Annotation collectors and scan mechanism |
 | hyperf/contract | ~3.2 | `Arrayable` / `Jsonable` contracts |
 | hyperf/stringable | ~3.2 | `Str::snake()` / `Str::camel()` naming conversion |

@@ -139,7 +139,7 @@ class VoMapper
      * Hot path notes:
      * - `?? null` combines the existence check and value retrieval; a regular non-null value needs only one hash lookup.
      * - nullable / hasDefault are packed into flags, so the null branch reads the property only once.
-     * - Single scalars are cast natively by kind, avoiding enum method calls.
+     * - Single scalars are cast natively by kind, avoiding method calls.
      *
      * @param array<string, mixed> $payload
      */
@@ -196,9 +196,10 @@ class VoMapper
                 case PropertyKind::ScalarUnion:
                     if (! is_array($value) && ! is_object($value)) {
                         $nativeType = ScalarType::of($value);
+                        $fallbackType = $propertyPlan->fallbackType;
                         $vo->{$name} = $nativeType !== null && in_array($nativeType, $propertyPlan->unionTypes, true)
                             ? $value
-                            : $propertyPlan->fallbackType?->cast($value) ?? $value;
+                            : ($fallbackType !== null ? ScalarType::cast($fallbackType, $value) : $value);
                     }
                     break;
                 case PropertyKind::ArrayType:

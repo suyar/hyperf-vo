@@ -16,7 +16,10 @@ use ReflectionProperty;
  */
 class ClassPlanCompiler
 {
-    public function __construct(private NamingStrategy $namingStrategy)
+    /**
+     * @param int $namingStrategy NamingStrategy constant
+     */
+    public function __construct(private int $namingStrategy)
     {
     }
 

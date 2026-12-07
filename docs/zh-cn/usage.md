@@ -6,7 +6,7 @@
 
 | 依赖 | 版本 | 说明 |
 | --- | --- | --- |
-| PHP | >= 8.2 | 使用 enum、`array_is_list()` |
+| PHP | >= 8.2 | Hyperf 3.2 基线；使用 `array_is_list()` |
 | hyperf/di | ~3.2 | 注解收集器与扫描机制 |
 | hyperf/contract | ~3.2 | `Arrayable` / `Jsonable` 契约 |
 | hyperf/stringable | ~3.2 | `Str::snake()` / `Str::camel()` 命名转换 |

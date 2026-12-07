@@ -5,28 +5,30 @@ declare(strict_types=1);
 namespace Lying\VoMapper\Compiler;
 
 use Hyperf\Stringable\Str;
+use RuntimeException;
 
 /**
  * Naming strategy from property names to data keys.
  *
- * Derived from the two switches on #[Vo]; custom keys from #[VoName] are handled first by the caller.
- * snakeToCamel and camelToSnake are mutually exclusive; when both are enabled, only camelToSnake takes effect.
+ * Integer constants are used at collection time only; runtime reads the generated keys from the plan.
+ * Custom keys from #[VoName] are handled first by the caller. snakeToCamel and camelToSnake are
+ * mutually exclusive; when both are enabled, only camelToSnake takes effect.
  */
-enum NamingStrategy
+class NamingStrategy
 {
     /** Keep property names unchanged. */
-    case Identity;
+    public const Identity = 0;
 
     /** snake_case property name → lowerCamelCase data key. */
-    case SnakeToCamel;
+    public const SnakeToCamel = 1;
 
     /** lowerCamelCase property name → snake_case data key. */
-    case CamelToSnake;
+    public const CamelToSnake = 2;
 
     /**
      * Normalize the switches on the #[Vo] annotation into a single strategy.
      */
-    public static function fromFlags(bool $snakeToCamel, bool $camelToSnake): self
+    public static function fromFlags(bool $snakeToCamel, bool $camelToSnake): int
     {
         return match (true) {
             $camelToSnake => self::CamelToSnake,
@@ -35,12 +37,13 @@ enum NamingStrategy
         };
     }
 
-    public function apply(string $propertyName): string
+    public static function apply(int $strategy, string $propertyName): string
     {
-        return match ($this) {
+        return match ($strategy) {
             self::CamelToSnake => Str::snake($propertyName),
             self::SnakeToCamel => Str::camel($propertyName),
             self::Identity => $propertyName,
+            default => throw new RuntimeException(sprintf('Unknown naming strategy: %d', $strategy)),
         };
     }
 }

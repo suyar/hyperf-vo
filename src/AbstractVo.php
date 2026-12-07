@@ -34,7 +34,7 @@ abstract class AbstractVo implements VoInterface
     /**
      * Batch: rows of arrays / JSON strings → list of VO objects (the plan is looked up only once).
      *
-     * @param array<int, array<string, mixed>|string> $rows
+     * @param list<array<string, mixed>|string> $rows
      *
      * @return list<static>
      */
@@ -56,11 +56,17 @@ abstract class AbstractVo implements VoInterface
         return VoMapper::toMany($vos);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function to(): array
     {
         return VoMapper::to($this);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function toArray(): array
     {
         return $this->to();

@@ -1,0 +1,20 @@
+# Magic behaviour with __get, __set, __call and __callStatic is not exactly static analyser-friendly :)
+# Fortunately, You can ignore it by the following config.
+#
+
+parameters:
+  level: 6
+  parallel:
+    jobSize: 20
+    maximumNumberOfProcesses: 32
+    minimumNumberOfJobsPerProcess: 2
+  inferPrivatePropertyTypeFromConstructor: true
+  treatPhpDocTypesAsCertain: false
+  reportUnmatchedIgnoredErrors: false
+  paths:
+    - src
+    - tests
+    - benchmarks
+  ignoreErrors:
+    - identifier: missingType.iterableValue
+    - identifier: missingType.generics

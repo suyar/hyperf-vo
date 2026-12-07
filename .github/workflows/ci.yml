@@ -6,7 +6,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -61,67 +60,11 @@ jobs:
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress --no-interaction
 
-      - name: Download previous benchmark report
-        id: previous
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BRANCH: ${{ github.head_ref || github.ref_name }}
-        run: |
-          set -euo pipefail
-          runs=$(gh run list \
-            --repo "$GITHUB_REPOSITORY" \
-            --workflow ci.yml \
-            --branch "$BRANCH" \
-            --status success \
-            --limit 10 \
-            --json databaseId \
-            --jq ".[] | select(.databaseId != $GITHUB_RUN_ID) | .databaseId")
-          rm -rf previous-benchmark
-          for run_id in $runs; do
-            mkdir -p previous-benchmark
-            if gh run download "$run_id" \
-              --repo "$GITHUB_REPOSITORY" \
-              --name "benchmark-php-${{ matrix.php }}" \
-              --dir previous-benchmark >/dev/null 2>&1; then
-              echo "found=true" >> "$GITHUB_OUTPUT"
-              echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
-              echo "Using benchmark from run $run_id"
-              exit 0
-            fi
-            rm -rf previous-benchmark
-          done
-          echo "found=false" >> "$GITHUB_OUTPUT"
-          echo "No previous benchmark artifact found."
-
       - name: Run benchmarks
         shell: bash
         run: |
           set -o pipefail
           php benchmarks/benchmark.php | tee benchmark-report.md
-
-      - name: Add performance comparison
-        shell: bash
-        env:
-          BASELINE_FOUND: ${{ steps.previous.outputs.found }}
-          BASELINE_RUN: ${{ steps.previous.outputs.run_id }}
-        run: |
-          set -euo pipefail
-          if [ "$BASELINE_FOUND" = "true" ]; then
-            php benchmarks/compare.php \
-              benchmark-report.md \
-              previous-benchmark/benchmark-report.md \
-              "$BASELINE_RUN" \
-              "$GITHUB_REPOSITORY" > performance-comparison.md
-          else
-            {
-              echo "## 与上次运行对比"
-              echo
-              echo "未找到同一分支、同一 PHP 版本的历史 benchmark 产物（首次运行、产物已过期或尚未成功运行过）。"
-            } > performance-comparison.md
-          fi
-          cat performance-comparison.md benchmark-report.md > benchmark-report.combined.md
-          mv benchmark-report.combined.md benchmark-report.md
 
       - name: Publish benchmark summary
         shell: bash

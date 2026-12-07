@@ -40,7 +40,7 @@
     },
     "scripts": {
         "test": "phpunit",
-        "benchmark": "@php benchmarks/benchmark.php",
+        "benchmark": "@php -d opcache.enable_cli=1 -d memory_limit=128M benchmarks/benchmark.php",
         "cs-fix": "php-cs-fixer fix $1",
         "analyse": "phpstan analyse --memory-limit=-1"
     },

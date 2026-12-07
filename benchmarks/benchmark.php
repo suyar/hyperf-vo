@@ -5,7 +5,7 @@ declare(strict_types=1);
 /**
  * VoMapper benchmark entry point (standalone; does not require the Hyperf application to boot).
  *
- * Run: php benchmarks/benchmark.php
+ * Run: composer benchmark (enables CLI OPcache, matching the CI matrix)
  *
  * Layout:
  * - benchmarks/Bench.php       Reusable timing framework and Markdown report

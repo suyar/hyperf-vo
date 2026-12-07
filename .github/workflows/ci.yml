@@ -53,24 +53,24 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: mbstring
+          extensions: mbstring, opcache
           coverage: none
           tools: composer:v2
 
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress --no-interaction
 
-      - name: Run benchmarks
+      - name: Run benchmarks (OPcache enabled)
         shell: bash
         run: |
           set -o pipefail
-          php benchmarks/benchmark.php | tee benchmark-report.md
+          php -d opcache.enable_cli=1 -d memory_limit=128M benchmarks/benchmark.php | tee benchmark-report.md
 
       - name: Publish benchmark summary
         shell: bash
         run: |
           {
-            echo "### Performance — PHP ${{ matrix.php }}"
+            echo "### Performance — PHP ${{ matrix.php }} (OPcache CLI enabled)"
             echo
             cat benchmark-report.md
           } >> "$GITHUB_STEP_SUMMARY"

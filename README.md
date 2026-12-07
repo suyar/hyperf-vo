@@ -58,7 +58,7 @@ English (default):
 ```bash
 composer install
 composer test       # PHPUnit
-composer benchmark  # Benchmarks
+composer benchmark  # Benchmarks with CLI OPcache enabled
 composer cs-fix     # php-cs-fixer (Hyperf coding style)
 composer analyse    # PHPStan level 6 (Hyperf configuration)
 ```

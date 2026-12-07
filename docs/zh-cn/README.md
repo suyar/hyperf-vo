@@ -38,5 +38,5 @@ $json  = $user->toJson();                // '{"id":1,"userName":"alice"}'
 
 ```bash
 composer test       # PHPUnit（66 个用例、202 个断言）
-composer benchmark  # 性能基准，输出 Markdown 数据表（收集期 / from / to 全场景，含宽表、深嵌套与批量映射）
+composer benchmark  # 性能基准（启用 CLI OPcache），输出 Markdown 数据表（收集期 / from / to 全场景，含宽表、深嵌套与批量映射）
 ```

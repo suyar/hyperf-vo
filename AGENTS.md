@@ -31,7 +31,7 @@ composer install
 composer test       # PHPUnit; uses phpunit.xml.dist (local phpunit.xml is ignored)
 composer analyse    # PHPStan level 6 over src, tests and benchmarks
 composer cs-fix     # php-cs-fixer, Hyperf coding style
-composer benchmark  # outputs Markdown benchmark tables
+composer benchmark  # outputs Markdown benchmark tables (CLI OPcache enabled)
 ```
 
 ## Architecture Rules

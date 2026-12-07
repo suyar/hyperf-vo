@@ -38,5 +38,5 @@ $json  = $user->toJson();                // '{"id":1,"userName":"alice"}'
 
 ```bash
 composer test       # PHPUnit (66 tests, 202 assertions)
-composer benchmark  # Benchmarks; outputs Markdown tables for collection / from / to, including wide tables, deep nesting and batch mapping
+composer benchmark  # Benchmarks with CLI OPcache enabled; outputs Markdown tables for collection / from / to, including wide tables, deep nesting and batch mapping
 ```

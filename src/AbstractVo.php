@@ -34,7 +34,7 @@ abstract class AbstractVo implements VoInterface
     /**
      * Batch: rows of arrays / JSON strings → list of VO objects (the plan is looked up only once).
      *
-     * @param list<array<string, mixed>|string> $rows
+     * @param array<int, array<string, mixed>|string> $rows
      *
      * @return list<static>
      */

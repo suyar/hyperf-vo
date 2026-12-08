@@ -25,7 +25,7 @@
 - **Give required fields sensible defaults** (`0` / `''`), or accept "uninitialized = absent from output"
 - **Avoid `mixed` / untyped** unless the value is genuinely an arbitrary JSON fragment
 - **Avoid declaring `DateTime` / Enum / non-Vo object properties** (see [limitations.md](limitations.md#23-non-vo-object-properties-no-collection-error-runtime-error))
-- **Forbid `public static` and `readonly` properties** (`readonly` cannot be assigned by `from`)
+- **Avoid `public static` properties**: they are ignored entirely. Use `readonly` properties only for constructor-populated values: `from` skips them, while `to` still exports initialized values.
 - **Prefer specific types**: `public int $status = 0;` over `int|string`, reducing runtime union branches
 
 ## 4. Naming Strategy

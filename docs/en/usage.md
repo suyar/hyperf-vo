@@ -106,7 +106,7 @@ class OrderOutput extends AbstractVo
 Conventions:
 
 - Annotate the class with `#[Vo]` and extend `AbstractVo`
-- All properties must be `public` (private / protected are not mapped)
+- Mapped properties must be `public`; `private` / `protected` and `public static` properties are ignored. `readonly` properties are skipped by `from` but still exported by `to` when initialized.
 - The class must be instantiable without arguments (no constructor, or all constructor parameters have default values)
 
 ### 3.2 Array → VO
@@ -268,6 +268,10 @@ $dto->base instanceof BaseDto; // true
 | Key exists and is null | nullable property → assigned null; non-nullable → skipped (keeps the default or stays uninitialized) |
 | Key missing | Has default → keeps the default; otherwise nullable → assigned null; otherwise stays uninitialized |
 | Extra keys | Silently ignored |
+
+`readonly` properties are always skipped by `from`; `to` still outputs them when initialized.
+
+If a non-nullable property has no default and no value is assigned (missing key, explicit null, or skipped invalid value), it stays uninitialized: `to()` omits it, while direct property access throws PHP's `Error: Typed property ... must not be accessed before initialization`.
 
 ### 6.2 to rules
 

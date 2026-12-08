@@ -31,13 +31,25 @@ class ClassPlanCompiler
         );
 
         $properties = [];
+        $fromProperties = [];
+        $hasReadonly = false;
         foreach ((new ReflectionClass($className))->getProperties(ReflectionProperty::IS_PUBLIC) as $property) {
+            // Static properties have no per-instance state and are not mapped.
+            if ($property->isStatic()) {
+                continue;
+            }
             $propertyPlan = $propertyCompiler->compile($className, $property);
             if ($propertyPlan !== null) {
                 $properties[] = $propertyPlan;
+                if ($property->isReadOnly()) {
+                    // readonly properties cannot be written after construction, so from() skips them.
+                    $hasReadonly = true;
+                } else {
+                    $fromProperties[] = $propertyPlan;
+                }
             }
         }
 
-        return new ClassPlan($className, $properties);
+        return new ClassPlan($className, $properties, $hasReadonly ? $fromProperties : null);
     }
 }

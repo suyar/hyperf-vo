@@ -17,6 +17,7 @@ use Lying\VoMapper\Benchmarks\Fixtures\ListVo;
 use Lying\VoMapper\Benchmarks\Fixtures\NamedVo;
 use Lying\VoMapper\Benchmarks\Fixtures\NestedVo;
 use Lying\VoMapper\Benchmarks\Fixtures\PartialVo;
+use Lying\VoMapper\Benchmarks\Fixtures\ReadonlyVo;
 use Lying\VoMapper\Benchmarks\Fixtures\SnakeVo;
 use Lying\VoMapper\Benchmarks\Fixtures\UnionVo;
 use Lying\VoMapper\Benchmarks\Fixtures\WideVo;
@@ -54,6 +55,7 @@ class Scenarios
             ListVo::class,
             ChildVo::class,
             PartialVo::class,
+            ReadonlyVo::class,
             WideVo::class,
             DeepLevel1Vo::class,
             DeepLevel2Vo::class,
@@ -116,12 +118,14 @@ class Scenarios
         $flat = self::flatPayload();
         $coerce = self::coercePayload();
         $json = json_encode($flat);
+        $readonly = ['id' => 123, 'immutable' => 999];
 
         $bench->run($group, 'from_flat', 'from(array) FlatVo（10 属性）', 100_000, fn () => VoMapper::from($flat, FlatVo::class));
         $bench->run($group, 'from_coerce', 'from(array) FlatVo（标量字符串入参强转）', 100_000, fn () => VoMapper::from($coerce, FlatVo::class));
         $bench->run($group, 'from_json', 'from(JSON) FlatVo（含 json_decode）', 50_000, fn () => VoMapper::from($json, FlatVo::class));
         $bench->run($group, 'from_missing', 'from(array) 全部字段缺失（走默认值）', 100_000, fn () => VoMapper::from([], FlatVo::class));
         $bench->run($group, 'from_null', 'from(array) 显式 null（nullable / 非 nullable）', 100_000, fn () => VoMapper::from(self::nullPayload(), FlatVo::class));
+        $bench->run($group, 'from_readonly', 'from(array) ReadonlyVo（readonly 跳过）', 100_000, fn () => VoMapper::from($readonly, ReadonlyVo::class));
         $bench->run($group, 'from_union_native', 'from(array) 联合类型保持原生类型', 100_000, fn () => VoMapper::from(self::unionNativePayload(), UnionVo::class));
         $bench->run($group, 'from_union_fallback', 'from(array) 联合类型兜底强转', 100_000, fn () => VoMapper::from(self::unionFallbackPayload(), UnionVo::class));
         $bench->run($group, 'from_camel', 'from(array) camelToSnake 命名', 100_000, fn () => VoMapper::from(self::camelPayload(), CamelVo::class));
@@ -160,11 +164,13 @@ class Scenarios
         $listVo = VoMapper::from(self::listPayload(), ListVo::class);
         $childVo = VoMapper::from(self::childPayload(), ChildVo::class);
         $partialVo = new PartialVo();
+        $readonlyVo = VoMapper::from(['id' => 123, 'immutable' => 999], ReadonlyVo::class);
         $wideVo = VoMapper::from(self::widePayload(), WideVo::class);
         $deepVo = VoMapper::from(self::deepPayload(), DeepLevel1Vo::class);
 
         $bench->run($group, 'to_flat', 'to() FlatVo（10 属性）', 100_000, fn () => VoMapper::to($flatVo));
         $bench->run($group, 'to_uninitialized', 'to() PartialVo（跳过未初始化属性）', 100_000, fn () => VoMapper::to($partialVo));
+        $bench->run($group, 'to_readonly', 'to() ReadonlyVo（readonly 导出）', 100_000, fn () => VoMapper::to($readonlyVo));
         $bench->run($group, 'to_union', 'to() UnionVo（联合类型）', 100_000, fn () => VoMapper::to($unionVo));
         $bench->run($group, 'to_camel', 'to() camelToSnake 命名', 100_000, fn () => VoMapper::to($camelVo));
         $bench->run($group, 'to_named', 'to() VoName + VoIgnore', 100_000, fn () => VoMapper::to($namedVo));

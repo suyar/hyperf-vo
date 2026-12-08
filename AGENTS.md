@@ -48,7 +48,7 @@ composer benchmark  # outputs Markdown benchmark tables (CLI OPcache enabled)
 - `#[Vo]` classes must be instantiable without arguments and all mapped properties must be `public`.
 - Annotations are not inherited; every concrete subclass must be annotated with `#[Vo]`.
 - Non-builtin types are treated as nested Vo; `self` / `parent` resolve to the concrete declaring/parent class. DNF types and intersections are rejected at collection time; non-`#[Vo]` class types fail at runtime.
-- `public static` and `readonly` properties are unsupported. Do not reintroduce `final` or `readonly` modifiers in component code.
+- `public static` properties are ignored during collection; `readonly` properties are skipped by `from` and exported by `to` when initialized. Do not reintroduce `final` or `readonly` modifiers in component code.
 - `mixed` is always nullable. Scalar-union fallback priority is `int → float → string → bool`.
 - `#[VoName('')]` falls back to the class-level naming strategy.
 - `to()` outputs only initialized public properties.

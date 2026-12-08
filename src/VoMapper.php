@@ -138,6 +138,7 @@ class VoMapper
      *
      * Hot path notes:
      * - `?? null` combines the existence check and value retrieval; a regular non-null value needs only one hash lookup.
+     * - readonly properties are excluded from the from plan at collection time, so no per-property guard is needed.
      * - nullable / hasDefault are packed into flags, so the null branch reads the property only once.
      * - Single scalars are cast natively by kind, avoiding method calls.
      *
@@ -151,7 +152,7 @@ class VoMapper
         $nullableFlag = PropertyPlan::FLAG_NULLABLE;
         $defaultAndNullable = PropertyPlan::FLAG_HAS_DEFAULT | $nullableFlag;
 
-        foreach ($plan->properties as $propertyPlan) {
+        foreach ($plan->fromProperties ?? $plan->properties as $propertyPlan) {
             $name = $propertyPlan->name;
             $sourceKey = $propertyPlan->sourceKey;
             $value = $payload[$sourceKey] ?? null;

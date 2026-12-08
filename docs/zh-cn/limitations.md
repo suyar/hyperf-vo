@@ -11,8 +11,9 @@
 | 必须标注 `#[Vo]` | 注解不继承，继承层级中每个具体类都要标注；否则运行期抛「is not annotated by #[Vo]」 |
 | 必须可无参实例化 | 无构造器，或所有构造参数都有默认值；有必填构造参数会实例化失败 |
 | 只映射 `public` 属性 | `private` / `protected` 属性被忽略 |
-| 禁止 `public static` 属性 | 反射会把它当成实例属性收集：运行时赋值触发 `Accessing static property ... as non static` 警告，并产生同名动态属性（PHP 8.2 起标记废弃） |
-| `readonly` 属性不支持 `from` | 映射在类外部作用域赋值，PHP 会抛 `Error: Cannot initialize readonly property`；`to()` 读取不受影响 |
+| `public static` 属性会被忽略 | 收集期不会加入执行计划；`from` / `to` 均不读写该属性 |
+| `readonly` 属性不参与 `from` | `from` 跳过该属性；`to` 按常规规则输出已初始化的 public readonly 属性。未初始化的 readonly 属性不会输出 |
+| 不支持 PHP 8.4 的非对称可见性与只读钩子属性 | `public private(set)` / `public protected(set)` 属性，以及只有 `get` 钩子的属性仍会被当作可写属性收集；`from` 写入该属性时（payload 含对应键，或属性可空且键缺失而被置为 `null`）抛出 PHP 原生 `Error`（如 `Cannot modify private(set) property`），而非 VoMapper 异常。请改用 `readonly`，或用 `#[VoIgnore]` 排除 |
 | 类必须位于扫描路径 | 见 [usage.md 2.3](usage.md#23-扫描路径必须检查)；脱离扫描时需手动 `collectClass()` |
 
 ## 2. 类型限制

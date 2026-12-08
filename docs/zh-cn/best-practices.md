@@ -25,7 +25,7 @@
 - **必填字段给合理默认值**（`0` / `''`），或接受「未初始化 = 输出缺席」
 - **避免 `mixed` / 无类型**，除非确实是任意 JSON 片段
 - **避免声明 `DateTime` / Enum / 非 Vo 对象属性**（见 [limitations.md](limitations.md#23-非-vo-对象属性声明不报错运行期出错)）
-- **禁止 `public static` 属性、`readonly` 属性**（`readonly` 无法被 `from` 赋值）
+- **避免 `public static` 属性**：该属性会被完全忽略。`readonly` 属性仅用于由构造器填充的值：`from` 会跳过它，`to` 仍会输出已初始化的值。
 - **类型尽量具体**：`public int $status = 0;` 优于 `int|string`，减少运行期联合分支
 
 ## 4. 命名策略

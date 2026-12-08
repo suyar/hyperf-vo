@@ -11,8 +11,9 @@ This document lists the boundaries and unsupported scenarios of VoMapper. Type-r
 | Must be annotated with `#[Vo]` | Annotations are not inherited; every concrete class in an inheritance hierarchy must be annotated, otherwise a runtime error "is not annotated by #[Vo]" is thrown |
 | Must be instantiable without arguments | No constructor, or all constructor parameters have default values; required constructor parameters cause instantiation to fail |
 | Only `public` properties are mapped | `private` / `protected` properties are ignored |
-| `public static` properties are forbidden | Reflection collects them as instance properties: runtime assignment triggers an `Accessing static property ... as non static` warning and creates a dynamic property with the same name (deprecated since PHP 8.2) |
-| `readonly` properties cannot be populated by `from` | Mapping assigns from outside the class scope, so PHP throws `Error: Cannot initialize readonly property`; `to()` reading is unaffected |
+| `public static` properties are ignored | Excluded from the execution plan during collection; `from` / `to` do not read or write them |
+| `readonly` properties are not populated by `from` | `from` skips them; `to` outputs initialized public readonly properties by the normal rules. Uninitialized readonly properties stay absent |
+| PHP 8.4 asymmetric visibility and get-only hooked properties are not supported | `public private(set)` / `public protected(set)` properties and properties with only a `get` hook are still collected as writable; when `from` writes to one (the payload contains its key, or the property is nullable and a missing key is filled with `null`), it throws a native PHP `Error` (e.g. `Cannot modify private(set) property`) rather than a VoMapper exception. Use `readonly` instead, or exclude the property with `#[VoIgnore]` |
 | The class must be within the scan paths | See [usage.md 2.3](usage.md#23-scan-paths-must-check); outside scanning, call `collectClass()` manually |
 
 ## 2. Type Limitations

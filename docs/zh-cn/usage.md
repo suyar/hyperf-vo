@@ -106,7 +106,7 @@ class OrderOutput extends AbstractVo
 约定：
 
 - 类标注 `#[Vo]` 并继承 `AbstractVo`
-- 属性全部为 `public`（private / protected 不参与映射）
+- 参与映射的属性必须为 `public`；`private` / `protected` 与 `public static` 属性会被忽略。`readonly` 属性 `from` 时跳过，`to` 时已初始化的值仍正常输出。
 - 类必须可无参实例化（无构造器，或所有构造参数都有默认值）
 
 ### 3.2 数组 → VO
@@ -268,6 +268,10 @@ $dto->base instanceof BaseDto; // true
 | 键存在且为 null | 属性 nullable → 赋 null；非 nullable → 跳过（保持默认值或未初始化） |
 | 键缺失 | 有默认值 → 保持默认；否则 nullable → 赋 null；否则保持未初始化 |
 | 多余键 | 静默忽略 |
+
+`readonly` 属性在 `from` 时始终跳过；`to` 时若已初始化则正常输出。
+
+非 nullable 属性没有默认值且未获得赋值（键缺失、显式 null 或跳过非法值）时会保持未初始化：`to()` 不输出该属性，直接访问会抛 PHP `Error: Typed property ... must not be accessed before initialization`。
 
 ### 6.2 to 规则
 

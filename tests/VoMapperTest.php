@@ -26,9 +26,11 @@ use Lying\VoMapper\Tests\Fixtures\IgnoreVo;
 use Lying\VoMapper\Tests\Fixtures\Inheritance\ChildParentVo;
 use Lying\VoMapper\Tests\Fixtures\Inheritance\ChildVo;
 use Lying\VoMapper\Tests\Fixtures\Inheritance\HasParentVo;
+use Lying\VoMapper\Tests\Fixtures\Inheritance\InheritedReadonlyStaticVo;
 use Lying\VoMapper\Tests\Fixtures\Inheritance\ParentRefVo;
 use Lying\VoMapper\Tests\Fixtures\Inheritance\ParentVo;
 use Lying\VoMapper\Tests\Fixtures\Inheritance\PlainParent;
+use Lying\VoMapper\Tests\Fixtures\Inheritance\ReadonlyStaticParentVo;
 use Lying\VoMapper\Tests\Fixtures\Inheritance\UnannotatedChild;
 use Lying\VoMapper\Tests\Fixtures\InnerVo;
 use Lying\VoMapper\Tests\Fixtures\ListMixedTypeVo;
@@ -36,8 +38,13 @@ use Lying\VoMapper\Tests\Fixtures\ListVo;
 use Lying\VoMapper\Tests\Fixtures\NamedVo;
 use Lying\VoMapper\Tests\Fixtures\NestedVo;
 use Lying\VoMapper\Tests\Fixtures\NullableVo;
+use Lying\VoMapper\Tests\Fixtures\PromotedReadonlyVo;
+use Lying\VoMapper\Tests\Fixtures\ReadonlyNestedVo;
+use Lying\VoMapper\Tests\Fixtures\ReadonlyPropertyVo;
 use Lying\VoMapper\Tests\Fixtures\SelfTypeVo;
 use Lying\VoMapper\Tests\Fixtures\SnakeToCamelVo;
+use Lying\VoMapper\Tests\Fixtures\StaticPropertyVo;
+use Lying\VoMapper\Tests\Fixtures\UninitializedReadonlyVo;
 use Lying\VoMapper\Tests\Fixtures\UnionScalarVo;
 use Lying\VoMapper\Tests\Fixtures\WideVo;
 use Lying\VoMapper\VoMapper;
@@ -78,6 +85,13 @@ class VoMapperTest extends TestCase
             HasParentVo::class,
             ChildParentVo::class,
             WideVo::class,
+            StaticPropertyVo::class,
+            ReadonlyPropertyVo::class,
+            UninitializedReadonlyVo::class,
+            PromotedReadonlyVo::class,
+            ReadonlyNestedVo::class,
+            ReadonlyStaticParentVo::class,
+            InheritedReadonlyStaticVo::class,
             DeepLevel1Vo::class,
             DeepLevel2Vo::class,
             DeepLevel3Vo::class,
@@ -197,6 +211,91 @@ class VoMapperTest extends TestCase
 
         $this->assertSame(1, $obj->intVal);
         $this->assertObjectNotHasProperty('unknownField', $obj);
+    }
+
+    public function testStaticPropertyIgnored(): void
+    {
+        $obj = StaticPropertyVo::from(['value' => 1, 'counter' => 99]);
+
+        $this->assertSame(1, $obj->value);
+        $this->assertSame(10, StaticPropertyVo::$counter);
+        $this->assertSame(['value' => 1], $obj->to());
+    }
+
+    public function testReadonlyPropertySkippedByFromButExportedByTo(): void
+    {
+        $obj = ReadonlyPropertyVo::from(['value' => 1, 'immutable' => 99]);
+
+        $this->assertSame(1, $obj->value);
+        $this->assertSame(7, $obj->immutable);
+        $this->assertSame(['value' => 1, 'immutable' => 7], $obj->to());
+    }
+
+    public function testUninitializedReadonlyPropertyOmittedFromTo(): void
+    {
+        $obj = UninitializedReadonlyVo::from(['value' => 1, 'immutable' => 99]);
+
+        $this->assertSame(1, $obj->value);
+        $this->assertSame(['value' => 1], $obj->to());
+        $this->assertFalse((new ReflectionClass(UninitializedReadonlyVo::class))->getProperty('immutable')->isInitialized($obj));
+    }
+
+    public function testPromotedReadonlyPropertySkippedByFrom(): void
+    {
+        $obj = PromotedReadonlyVo::from(['id' => 99, 'name' => 'mapped']);
+
+        $this->assertSame(10, $obj->id);
+        $this->assertSame('mapped', $obj->name);
+        $this->assertSame(['id' => 10, 'name' => 'mapped'], $obj->to());
+    }
+
+    public function testInheritedStaticAndReadonlyProperties(): void
+    {
+        $obj = InheritedReadonlyStaticVo::from([
+            'value' => 1,
+            'parentReadonly' => 99,
+            'counter' => 77,
+        ]);
+
+        $this->assertSame(1, $obj->value);
+        $this->assertSame(5, $obj->parentReadonly);
+        $this->assertSame(10, ReadonlyStaticParentVo::$counter);
+
+        $arr = $obj->to();
+        $this->assertSame(1, $arr['value']);
+        $this->assertSame(5, $arr['parentReadonly']);
+        $this->assertArrayNotHasKey('counter', $arr);
+    }
+
+    public function testReadonlyNestedAndListExportedByTo(): void
+    {
+        $obj = ReadonlyNestedVo::from([
+            'inner' => ['id' => 99, 'title' => 'ignored'],
+            'items' => [['id' => 88, 'title' => 'ignored']],
+        ]);
+
+        $this->assertSame([
+            'inner' => ['id' => 1, 'title' => 'inner'],
+            'items' => [['id' => 2, 'title' => 'item']],
+        ], $obj->to());
+    }
+
+    public function testReadonlyFromManySkipsReadonlyFields(): void
+    {
+        $list = ReadonlyPropertyVo::fromMany([
+            ['value' => 1, 'immutable' => 99],
+            '{"value":2,"immutable":88}',
+        ]);
+
+        $this->assertCount(2, $list);
+        $this->assertSame(1, $list[0]->value);
+        $this->assertSame(7, $list[0]->immutable);
+        $this->assertSame(2, $list[1]->value);
+        $this->assertSame(7, $list[1]->immutable);
+        $this->assertSame([
+            ['value' => 1, 'immutable' => 7],
+            ['value' => 2, 'immutable' => 7],
+        ], ReadonlyPropertyVo::toMany($list));
     }
 
     public function testFromNullValueAssignedWhenNullable(): void
